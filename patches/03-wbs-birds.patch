@@ -24,7 +24,7 @@ index 34ac0ca..fdf1b70 100644
 +REACT_APP_API_BASE_URL=https://worldbirdsanctuary.github.io/extension
  REACT_APP_TIMEZONE=America/Chicago
 diff --git a/src/components/AmbassadorCard.tsx b/src/components/AmbassadorCard.tsx
-index ac8fd06..9d1e781 100644
+index 58fdcf1..1eb5f91 100644
 --- a/src/components/AmbassadorCard.tsx
 +++ b/src/components/AmbassadorCard.tsx
 @@ -3,9 +3,10 @@ import { type Ref, useCallback, useEffect, useRef } from "react";
@@ -60,7 +60,7 @@ index ac8fd06..9d1e781 100644
  
    const internalRef = useRef<HTMLDivElement>(null);
    const callbackRef = useCallback(
-@@ -194,52 +194,30 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
+@@ -195,52 +195,30 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
  
            <div>
              <h3 className={headingClass}>Species</h3>
@@ -127,7 +127,7 @@ index ac8fd06..9d1e781 100644
            </div>
  
            <div>
-@@ -267,94 +245,66 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
+@@ -268,94 +246,66 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
                    className="text-nowrap text-wbs-blue-200 transition-colors hover:text-highlight focus:text-highlight"
                  >
                    <span className="underline">
@@ -258,12 +258,12 @@ index ac8fd06..9d1e781 100644
          </div>
        </div>
 diff --git a/src/hooks/useAmbassadors.tsx b/src/hooks/useAmbassadors.tsx
-index 21aea30..543e1bd 100644
+index 5e73060..c56e20a 100644
 --- a/src/hooks/useAmbassadors.tsx
 +++ b/src/hooks/useAmbassadors.tsx
 @@ -3,63 +3,21 @@ import {
+   use,
    useCallback,
-   useContext,
    useEffect,
 -  useMemo,
    useState,
@@ -393,8 +393,8 @@ index 21aea30..543e1bd 100644
  // Use a context to fetch the ambassadors from the API
  const Context = createContext<{
    ambassadors: Record<string, Ambassador> | null;
-@@ -191,79 +115,9 @@ export const AmbassadorsProvider = ({
-   );
+@@ -187,79 +111,9 @@ export const AmbassadorsProvider = ({
+   return <Context value={{ ambassadors, refresh }}>{children}</Context>;
  };
  
 -const winston = {
@@ -448,7 +448,7 @@ index 21aea30..543e1bd 100644
 -const isWinstonDate = (date: string) => date === "04-01";
 -
  export const useAmbassadors = (): Record<string, Ambassador> | null => {
-   const context = useContext(Context);
+   const context = use(Context);
 -
 -  // Setup a timer to store the current month and day
 -  const [date, setDate] = useState<string>("");
