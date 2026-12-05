@@ -173,20 +173,6 @@ export const species = {
     },
   },
 
-  falcoSparverius: {
-    name: "American Kestrel",
-    scientificName: "Falco sparverius",
-    description:
-      "American Kestrels are a small falcon with a black vertical stripe under each eye, called a malar stripe. They are typically rusty brown in color with variations in the wings of male and females. Males have slate blue wings and cap, while females' wings are reddish brown with both slate blue and brown on their head.",
-    range: "Throughout North, Central, and South America",
-    habitat: "Open areas with short ground vegetation and sparse trees",
-    diet: "Mostly insects and other invertebrates, as well as small rodents and birds",
-    iucn: {
-      id: 22696395,
-      assessment: 140950605,
-      status: "LC/decreasing",
-    },
-  },
   falcoPeregrinus: {
     name: "Peregrine Falcon",
     scientificName: "Falco peregrinus",
@@ -278,22 +264,6 @@ export const species = {
       id: 22695180,
       assessment: 205187871,
       status: "EN/decreasing",
-    },
-  },
-
-  pelecanusErythrorhynchos: {
-    name: "American White Pelican",
-    scientificName: "Pelecanus erythrorhynchos",
-    description:
-      "They are a large white bird with black flight feathers and a large yellow-orange bill.",
-    range:
-      "Breeding in interior North America up to the Northern Territories of Canada, moving south and to the coasts, as far as Costa Rica, in winter.",
-    habitat: "Waterways including lakes, rivers, and coastlines",
-    diet: "Mainly fish",
-    iucn: {
-      id: 22697611,
-      assessment: 281856383,
-      status: "LC/increasing",
     },
   },
 

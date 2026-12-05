@@ -5,7 +5,6 @@ import { partialDateStringSchema } from "@alveusgg/data/build/types";
 
 import { species, speciesSchema } from "./species";
 
-import ace from "../assets/birds/ace.jpg";
 import alejandro from "../assets/birds/alejandro.jpg";
 import archimedes from "../assets/birds/archimedes.jpg";
 import bruno from "../assets/birds/bruno.jpg";
@@ -26,10 +25,8 @@ import patriot from "../assets/birds/patriot.jpg";
 import puck from "../assets/birds/puck.jpg";
 import ringo from "../assets/birds/ringo.jpg";
 import sayyida from "../assets/birds/sayyida.jpg";
-import scoop from "../assets/birds/scoop.jpg";
 import sprinkles from "../assets/birds/sprinkles.jpg";
 import sterling from "../assets/birds/sterling.jpg";
-import tammy from "../assets/birds/tammy.jpg";
 import uxmal from "../assets/birds/uxmal.jpg";
 
 export const birdSchema = z.object({
@@ -49,22 +46,6 @@ export const birdSchema = z.object({
 export type Bird = z.infer<typeof birdSchema>;
 
 export const birds = {
-  ace: {
-    name: "Ace",
-    commands: ["ace"],
-    image: {
-      src: ace,
-      alt: "Ace the American Kestrel",
-      position: "40% 20%",
-    },
-    species: species.falcoSparverius,
-    sex: "Male",
-    birth: "2016",
-    arrival: "2016-09-01",
-    reason: "Human imprint",
-    story:
-      "Ace was brought to the Ojai Raptor Center in California as a chick, showing signs of human imprinting. He had no fear of people and would beg for food from the staff—clear signs that he had been raised by a person. When young birds aren't raised by their own species (or carefully designed foster methods), they can become \"mal-imprinted,\" meaning they don't learn how to behave like their wild counterparts and can't survive on their own. Ace was deemed non-releasable and found a new home at the World Bird Sanctuary. From the beginning, he formed a strong bond with his trainers and showed a spunky, independent personality. Like many young kestrels, Ace had a short attention span and often added excitement to shows by landing in unexpected places or getting distracted by bugs or shiny objects. To help him focus, Ace was trained in lure flying—chasing a swinging lure in the air. He loved it and often impressed audiences with his fast, agile flight and dramatic maneuvers. As he's gotten older, Ace has slowed down a bit and retired from his high-flying days. Now, he enjoys participating in programs by being walked around on the glove, where he still gets to meet people and be the center of attention—just at a more relaxed pace. Ace serves as an ambassador for his species, helping educate the public about raptors and the importance of keeping wildlife wild.",
-  },
   alejandro: {
     name: "Alejandro",
     commands: ["alejandro"],
@@ -382,22 +363,6 @@ export const birds = {
     story:
       "Sayyida was found on a roadside about an hour southeast of the World Bird Sanctuary after likely being struck by a vehicle. At our Raptor Hospital, she was treated for serious injuries: a collapsed eye, damaged feathers, bruising, and head injuries. With dedicated care, Sayyida slowly regained her strength. Her left eye had to be removed, but like many adult  owls, she adapted beautifully, relying on her incredible hearing to navigate her world. Unfortunately, her right- wing feathers never grew back, leaving her unable to fly.  While she recovered, an orphaned Barred Owl chick arrived at the hospital. Sayyida immediately showed interest, gently tending to the baby as if it were her own. Her natural maternal instincts shone through, and her very first foster chick thrived under her care. Since then, Sayyida has raised over 80 orphaned and injured Barred Owl chicks, giving each one a second chance at life in the wild. She continues to foster young owls every season and has even built a loyal following on our Twitch and YouTube livestreams. Sayyida is truly our Super Mom—a remarkable example of resilience, love, and the power of new beginnings.",
   },
-  scoop: {
-    name: "Scoop",
-    commands: ["scoop"],
-    image: {
-      src: scoop,
-      alt: "Scoop the American White Pelican",
-      position: "40% 30%",
-    },
-    species: species.pelecanusErythrorhynchos,
-    sex: "Male",
-    birth: null,
-    arrival: "2004-02-24",
-    reason: "Wing amputation",
-    story:
-      "Scoop was found in a pond in West Alton, Missouri, with an old wing injury that couldn't be repaired. To keep him comfortable, we had to amputate part of his wing. Unfortunately, that meant he had to stay here with us but luckily, Scoop quickly found a new purpose as an ambassador for his species! From the very start, Scoop's confidence and charm stood out. He mastered his training , learning to stand on stations, voluntarily weigh, go into a crate, and touch his beak to a target stick at a rapid pace. His big personality made him a natural educator, and he loved showing off his impressive beak and signature pelican waddle during programs and even on local news stations. Now retired on Avian Avenue, Scoop enjoys the good life—swimming in his pond, napping in the sun, and relaxing on top of his waterfall. He still insists on being the boss, often \"supervising\" staff as they work. Scoop remains a true example of resilience, confidence, and character.",
-  },
   sprinkles: {
     name: "Sprinkles",
     commands: ["sprinkles"],
@@ -429,22 +394,6 @@ export const birds = {
     reason: "Education ambassador",
     story:
       "Sterling was hatched at the Central Florida Zoo and began her journey as an animal ambassador before eventually finding her forever home here at the World Bird Sanctuary. From day one, Sterling made her preferences known—she immediately bonded with her favorite people, greeting them with cheerful calls. Like many hornbills, she can be a bit picky! Hornbills use their casques—the large, bony structure on her head. to amplify sound, strengthen their beaks, and communicate during mating or territorial displays. Sterling's casque helps her keep her title as the loudest bird at the Sanctuary—her booming calls can be heard from afar whenever she recognizes her favorite keepers. She enjoys training sessions, happily practicing behaviors like targeting, shifting, and weighing— especially when blueberries are her reward! Sterling's big personality and strong bonds with her trainers make her one of the most memorable and beloved residents at the Sanctuary.",
-  },
-  tammy: {
-    name: "Tammy",
-    commands: ["tammy"],
-    image: {
-      src: tammy,
-      alt: "Tammy the Vietnam Pheasant",
-      position: "70% 20%",
-    },
-    species: species.lophuraEdwardsi,
-    sex: "Female",
-    birth: "2019",
-    arrival: "2019-09-23",
-    reason: "Conservation efforts",
-    story:
-      "Ringo and Tammy were hatched by a private pheasant breeder before coming to the World Bird Sanctuary, where they were carefully paired for their unique and valuable genetics not found in other conservation breeding programs. Genetic diversity is vital to maintaining healthy populations —helping prevent health issues that can result from inbreeding. While Ringo and Tammy prefer to stay hidden among the foliage when people are nearby, they can often be seen confidently exploring their habitat when things are quiet. Since joining us, they've successfully produced many offspring, contributing significantly to the future of their species. Some of their chicks have joined the Species Survival Plan, where they are paired with other genetically important birds at facilities across the U.S. Others will travel even farther—participating in a breed-and-release program in Vietnam. World Bird Sanctuary is proud to play a role in the first reintroductions of Vietnam Pheasants back into their native forests. After decades of habitat recovery from deforestation and the effects of Agent Orange, this species—once believed extinct in the wild—is finally returning home. Thanks to Ringo and Tammy, the future of their species shines a little brighter.",
   },
   uxmal: {
     name: "Uxmal",
