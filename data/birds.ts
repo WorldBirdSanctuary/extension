@@ -5,7 +5,6 @@ import { partialDateStringSchema } from "@alveusgg/data/build/types";
 
 import { species, speciesSchema } from "./species";
 
-import ace from "../assets/birds/ace.jpg";
 import alejandro from "../assets/birds/alejandro.jpg";
 import archimedes from "../assets/birds/archimedes.jpg";
 import bruno from "../assets/birds/bruno.jpg";
@@ -48,22 +47,6 @@ export const birdSchema = z.object({
 export type Bird = z.infer<typeof birdSchema>;
 
 export const birds = {
-  ace: {
-    name: "Ace",
-    commands: ["ace"],
-    image: {
-      src: ace,
-      alt: "Ace the American Kestrel",
-      position: "40% 20%",
-    },
-    species: species.falcoSparverius,
-    sex: "Male",
-    birth: "2016",
-    arrival: "2016-09-01",
-    reason: "Human imprint",
-    story:
-      "Ace was brought to the Ojai Raptor Center in California as a chick, showing signs of human imprinting. He had no fear of people and would beg for food from the staff—clear signs that he had been raised by a person. When young birds aren't raised by their own species (or carefully designed foster methods), they can become \"mal-imprinted,\" meaning they don't learn how to behave like their wild counterparts and can't survive on their own. Ace was deemed non-releasable and found a new home at the World Bird Sanctuary. From the beginning, he formed a strong bond with his trainers and showed a spunky, independent personality. Like many young kestrels, Ace had a short attention span and often added excitement to shows by landing in unexpected places or getting distracted by bugs or shiny objects. To help him focus, Ace was trained in lure flying—chasing a swinging lure in the air. He loved it and often impressed audiences with his fast, agile flight and dramatic maneuvers. As he's gotten older, Ace has slowed down a bit and retired from his high-flying days. Now, he enjoys participating in programs by being walked around on the glove, where he still gets to meet people and be the center of attention—just at a more relaxed pace. Ace serves as an ambassador for his species, helping educate the public about raptors and the importance of keeping wildlife wild.",
-  },
   alejandro: {
     name: "Alejandro",
     commands: ["alejandro"],
