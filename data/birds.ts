@@ -27,7 +27,6 @@ import ringo from "../assets/birds/ringo.jpg";
 import sayyida from "../assets/birds/sayyida.jpg";
 import sprinkles from "../assets/birds/sprinkles.jpg";
 import sterling from "../assets/birds/sterling.jpg";
-import tammy from "../assets/birds/tammy.jpg";
 import uxmal from "../assets/birds/uxmal.jpg";
 
 export const birdSchema = z.object({
@@ -395,22 +394,6 @@ export const birds = {
     reason: "Education ambassador",
     story:
       "Sterling was hatched at the Central Florida Zoo and began her journey as an animal ambassador before eventually finding her forever home here at the World Bird Sanctuary. From day one, Sterling made her preferences known—she immediately bonded with her favorite people, greeting them with cheerful calls. Like many hornbills, she can be a bit picky! Hornbills use their casques—the large, bony structure on her head. to amplify sound, strengthen their beaks, and communicate during mating or territorial displays. Sterling's casque helps her keep her title as the loudest bird at the Sanctuary—her booming calls can be heard from afar whenever she recognizes her favorite keepers. She enjoys training sessions, happily practicing behaviors like targeting, shifting, and weighing— especially when blueberries are her reward! Sterling's big personality and strong bonds with her trainers make her one of the most memorable and beloved residents at the Sanctuary.",
-  },
-  tammy: {
-    name: "Tammy",
-    commands: ["tammy"],
-    image: {
-      src: tammy,
-      alt: "Tammy the Vietnam Pheasant",
-      position: "70% 20%",
-    },
-    species: species.lophuraEdwardsi,
-    sex: "Female",
-    birth: "2019",
-    arrival: "2019-09-23",
-    reason: "Conservation efforts",
-    story:
-      "Ringo and Tammy were hatched by a private pheasant breeder before coming to the World Bird Sanctuary, where they were carefully paired for their unique and valuable genetics not found in other conservation breeding programs. Genetic diversity is vital to maintaining healthy populations —helping prevent health issues that can result from inbreeding. While Ringo and Tammy prefer to stay hidden among the foliage when people are nearby, they can often be seen confidently exploring their habitat when things are quiet. Since joining us, they've successfully produced many offspring, contributing significantly to the future of their species. Some of their chicks have joined the Species Survival Plan, where they are paired with other genetically important birds at facilities across the U.S. Others will travel even farther—participating in a breed-and-release program in Vietnam. World Bird Sanctuary is proud to play a role in the first reintroductions of Vietnam Pheasants back into their native forests. After decades of habitat recovery from deforestation and the effects of Agent Orange, this species—once believed extinct in the wild—is finally returning home. Thanks to Ringo and Tammy, the future of their species shines a little brighter.",
   },
   uxmal: {
     name: "Uxmal",
