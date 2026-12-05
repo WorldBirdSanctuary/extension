@@ -26,7 +26,6 @@ import patriot from "../assets/birds/patriot.jpg";
 import puck from "../assets/birds/puck.jpg";
 import ringo from "../assets/birds/ringo.jpg";
 import sayyida from "../assets/birds/sayyida.jpg";
-import scoop from "../assets/birds/scoop.jpg";
 import sprinkles from "../assets/birds/sprinkles.jpg";
 import sterling from "../assets/birds/sterling.jpg";
 import tammy from "../assets/birds/tammy.jpg";
@@ -381,22 +380,6 @@ export const birds = {
     reason: "Right wing injury, missing left eye",
     story:
       "Sayyida was found on a roadside about an hour southeast of the World Bird Sanctuary after likely being struck by a vehicle. At our Raptor Hospital, she was treated for serious injuries: a collapsed eye, damaged feathers, bruising, and head injuries. With dedicated care, Sayyida slowly regained her strength. Her left eye had to be removed, but like many adult  owls, she adapted beautifully, relying on her incredible hearing to navigate her world. Unfortunately, her right- wing feathers never grew back, leaving her unable to fly.  While she recovered, an orphaned Barred Owl chick arrived at the hospital. Sayyida immediately showed interest, gently tending to the baby as if it were her own. Her natural maternal instincts shone through, and her very first foster chick thrived under her care. Since then, Sayyida has raised over 80 orphaned and injured Barred Owl chicks, giving each one a second chance at life in the wild. She continues to foster young owls every season and has even built a loyal following on our Twitch and YouTube livestreams. Sayyida is truly our Super Mom—a remarkable example of resilience, love, and the power of new beginnings.",
-  },
-  scoop: {
-    name: "Scoop",
-    commands: ["scoop"],
-    image: {
-      src: scoop,
-      alt: "Scoop the American White Pelican",
-      position: "40% 30%",
-    },
-    species: species.pelecanusErythrorhynchos,
-    sex: "Male",
-    birth: null,
-    arrival: "2004-02-24",
-    reason: "Wing amputation",
-    story:
-      "Scoop was found in a pond in West Alton, Missouri, with an old wing injury that couldn't be repaired. To keep him comfortable, we had to amputate part of his wing. Unfortunately, that meant he had to stay here with us but luckily, Scoop quickly found a new purpose as an ambassador for his species! From the very start, Scoop's confidence and charm stood out. He mastered his training , learning to stand on stations, voluntarily weigh, go into a crate, and touch his beak to a target stick at a rapid pace. His big personality made him a natural educator, and he loved showing off his impressive beak and signature pelican waddle during programs and even on local news stations. Now retired on Avian Avenue, Scoop enjoys the good life—swimming in his pond, napping in the sun, and relaxing on top of his waterfall. He still insists on being the boss, often \"supervising\" staff as they work. Scoop remains a true example of resilience, confidence, and character.",
   },
   sprinkles: {
     name: "Sprinkles",

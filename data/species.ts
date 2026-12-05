@@ -281,22 +281,6 @@ export const species = {
     },
   },
 
-  pelecanusErythrorhynchos: {
-    name: "American White Pelican",
-    scientificName: "Pelecanus erythrorhynchos",
-    description:
-      "They are a large white bird with black flight feathers and a large yellow-orange bill.",
-    range:
-      "Breeding in interior North America up to the Northern Territories of Canada, moving south and to the coasts, as far as Costa Rica, in winter.",
-    habitat: "Waterways including lakes, rivers, and coastlines",
-    diet: "Mainly fish",
-    iucn: {
-      id: 22697611,
-      assessment: 281856383,
-      status: "LC/increasing",
-    },
-  },
-
   pulsatrixPerspicillata: {
     name: "Spectacled Owl",
     scientificName: "Pulsatrix perspicillata",
