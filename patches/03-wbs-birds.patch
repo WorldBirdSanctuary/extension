@@ -258,7 +258,7 @@ index 58fdcf1..1eb5f91 100644
          </div>
        </div>
 diff --git a/src/hooks/useAmbassadors.tsx b/src/hooks/useAmbassadors.tsx
-index 5e73060..c56e20a 100644
+index ad7e3a6..c56e20a 100644
 --- a/src/hooks/useAmbassadors.tsx
 +++ b/src/hooks/useAmbassadors.tsx
 @@ -3,63 +3,21 @@ import {
@@ -326,7 +326,7 @@ index 5e73060..c56e20a 100644
  
  // Use transform here so we parse each ambassador individually
  const apiSchema = z.object({
--  v4: z
+-  v5: z
 +  v1: z
      .record(
        z.string(),
@@ -352,7 +352,7 @@ index 5e73060..c56e20a 100644
      );
  
    const data = await response.json();
--  return apiSchema.parse(data).v4;
+-  return apiSchema.parse(data).v5;
 +  return apiSchema.parse(data).v1;
  };
  
@@ -393,7 +393,7 @@ index 5e73060..c56e20a 100644
  // Use a context to fetch the ambassadors from the API
  const Context = createContext<{
    ambassadors: Record<string, Ambassador> | null;
-@@ -187,79 +111,9 @@ export const AmbassadorsProvider = ({
+@@ -187,76 +111,9 @@ export const AmbassadorsProvider = ({
    return <Context value={{ ambassadors, refresh }}>{children}</Context>;
  };
  
@@ -435,9 +435,6 @@ index 5e73060..c56e20a 100644
 -    "Winston was rescued by the Ontario Zoo in Canada after it was noticed that he was watching streams too often and not touching grass. Originally on loan to Alveus for two years, he is now a permanent resident of Texas.",
 -  mission:
 -    "He is an ambassador for stream-life balance and encouraging all chatters to step away from their devices more often.",
--  clips: [],
--  homepage: null,
--  plush: null,
 -  image: {
 -    src: winstonImage,
 -    alt: "Winston the polar bear",
