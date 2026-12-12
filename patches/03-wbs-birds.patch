@@ -10,12 +10,12 @@ index 5aedd79..84d606e 100644
 +REACT_APP_CHAT_COMMANDS_PRIVILEGED_USERS=mattipv4
 +REACT_APP_API_BASE_URL=
 diff --git a/.env.sample b/.env.sample
-index 34ac0ca..fdf1b70 100644
+index a238eb4..fdf1b70 100644
 --- a/.env.sample
 +++ b/.env.sample
 @@ -1,5 +1,5 @@
 -REACT_APP_CHAT_COMMANDS_PRIVILEGED_USERS=abdullahmorrison,mattipv4,pjeweb,alveusgg,spacevoyage
--REACT_APP_DEFAULT_CHANNEL_NAMES=maya,alveussanctuary
+-REACT_APP_DEFAULT_CHANNEL_NAMES=alveus
 -REACT_APP_EXTRA_CHANNEL_NAMES=alveusgg
 -REACT_APP_API_BASE_URL=https://ext.alveussanctuary.org
 +REACT_APP_CHAT_COMMANDS_PRIVILEGED_USERS=mattipv4
