@@ -11,7 +11,7 @@ diff --git a/.github/workflows/checks.yml b/.github/workflows/ci.yml
 similarity index 71%
 rename from .github/workflows/checks.yml
 rename to .github/workflows/ci.yml
-index c711777..d489713 100644
+index 843a989..0057879 100644
 --- a/.github/workflows/checks.yml
 +++ b/.github/workflows/ci.yml
 @@ -1,8 +1,9 @@
@@ -81,16 +81,16 @@ index c711777..d489713 100644
      runs-on: ubuntu-latest
      permissions:
 diff --git a/webpack.config.ts b/webpack.config.ts
-index 3b1cf62..9432023 100644
+index 6f46063..8d4bf4e 100644
 --- a/webpack.config.ts
 +++ b/webpack.config.ts
 @@ -1,4 +1,5 @@
- import { join } from "path";
+ import { basename, dirname, join } from "path";
 +import vm from "vm";
  
  import ReactRefreshWebpackPlugin from "@pmmmwh/react-refresh-webpack-plugin";
  import CopyWebpackPlugin from "copy-webpack-plugin";
-@@ -68,6 +69,113 @@ class UnusedAssetsPlugin {
+@@ -66,6 +67,113 @@ class UnusedAssetsPlugin {
    }
  }
  
@@ -201,13 +201,14 @@ index 3b1cf62..9432023 100644
 +  }
 +}
 +
- const getTypeScriptLoader = (isDev: boolean) => ({
-   loader: "ts-loader",
-   options: {
-@@ -148,6 +256,13 @@ const config = (env: Env): webpack.Configuration => {
-       overlay: "./src/pages/overlay/index.tsx",
+ type Env = {
+   [key: string]: true | string | Env;
+ };
+@@ -109,6 +217,14 @@ const config = (env: Env): webpack.Configuration => {
+       video_overlay: "./src/template.html?entry=./pages/overlay/index.tsx",
      },
      plugins: [
++      // Output JSON data that the frontend consumes remotely at runtime
 +      new JsonOutputPlugin({
 +        entry: "./src/data/json.ts",
 +        output: "static/birds.json",
@@ -215,6 +216,6 @@ index 3b1cf62..9432023 100644
 +          publicPath: envVars.REACT_APP_API_BASE_URL?.replace(/\/*$/, "/"),
 +        },
 +      }),
-       new HtmlWebpackPlugin({
-         template: "src/template.html",
-         filename: "panel.html",
+       // Include the public directory
+       new CopyWebpackPlugin({
+         patterns: [{ from: "public", to: "." }],
