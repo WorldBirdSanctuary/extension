@@ -472,24 +472,21 @@ index ad7e3a6..c56e20a 100644
  
  export const useAmbassador = (key: string) => {
 diff --git a/webpack.config.ts b/webpack.config.ts
-index df9df6d..b68aa13 100644
+index c9164ca..8b02532 100644
 --- a/webpack.config.ts
 +++ b/webpack.config.ts
-@@ -1,4 +1,4 @@
--import { basename, dirname, join } from "path";
-+import { join } from "path";
- 
- import ReactRefreshWebpackPlugin from "@pmmmwh/react-refresh-webpack-plugin";
- import CopyWebpackPlugin from "copy-webpack-plugin";
-@@ -239,33 +239,17 @@ const config = (env: Env): webpack.Configuration => {
+@@ -219,35 +219,16 @@ const config = (env: Env): webpack.Configuration => {
          // Load images
          {
            test: /\.(png|jpe?g|gif|svg)$/i,
--          exclude: /node_modules/,
+-          exclude: [
+-            /node_modules/,
+-            join(process.cwd(), "src", "assets", "winston.png"),
+-          ],
 +          exclude: new RegExp(join("src", "assets", "birds").replace(/\\/g, "\\\\")),
            type: "asset",
          },
--        // Load ambassador images in @alveusgg packages
+-        // Load ambassador images in @alveusgg packages (and Winston)
 +        // Load ambassador images
          {
            test: /\.(png|jpe?g)$/,
@@ -504,19 +501,17 @@ index df9df6d..b68aa13 100644
 -                "ambassadors",
 -              ).replace(/\\/g, "\\\\"),
 -            ),
--            new RegExp(join("src", "assets", "winston").replace(/\\/g, "\\\\")),
+-            join(process.cwd(), "src", "assets", "winston.png"),
 -          ],
 +          include: new RegExp(join("src", "assets", "birds").replace(/\\/g, "\\\\")),
            type: "asset",
            generator: {
--            filename: (pathData) => {
+-            filename: (pathData: webpack.PathData) => {
 -              if (!pathData.filename) return "";
 -              const dir = basename(dirname(pathData.filename));
 -              return `static/media/ambassadors/${dir}/[name].[contenthash][ext]`;
 -            },
--          } as webpack.WebpackOptionsNormalized["module"]["generator"]["asset"],
 +            filename: "static/media/birds/[name].[contenthash][ext]",
-+          },
+           },
            use: [
              {
-               loader: "webpack-image-resize-loader",
