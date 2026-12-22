@@ -258,7 +258,7 @@ index 58fdcf1..1eb5f91 100644
          </div>
        </div>
 diff --git a/src/hooks/useAmbassadors.tsx b/src/hooks/useAmbassadors.tsx
-index ad7e3a6..c56e20a 100644
+index 70276b6..c56e20a 100644
 --- a/src/hooks/useAmbassadors.tsx
 +++ b/src/hooks/useAmbassadors.tsx
 @@ -3,63 +3,21 @@ import {
@@ -393,7 +393,7 @@ index ad7e3a6..c56e20a 100644
  // Use a context to fetch the ambassadors from the API
  const Context = createContext<{
    ambassadors: Record<string, Ambassador> | null;
-@@ -187,76 +111,9 @@ export const AmbassadorsProvider = ({
+@@ -187,75 +111,9 @@ export const AmbassadorsProvider = ({
    return <Context value={{ ambassadors, refresh }}>{children}</Context>;
  };
  
@@ -448,10 +448,9 @@ index ad7e3a6..c56e20a 100644
    const context = use(Context);
 -
 -  // Setup a timer to store the current month and day
--  const [date, setDate] = useState<string>("");
+-  const [date, setDate] = useState(() => getToday().toFormat("MM-dd"));
 -  useEffect(() => {
 -    const updateDate = () => setDate(getToday().toFormat("MM-dd"));
--    updateDate();
 -    const interval = setInterval(updateDate, 60 * 1000);
 -    return () => clearInterval(interval);
 -  }, []);
@@ -472,10 +471,10 @@ index ad7e3a6..c56e20a 100644
  
  export const useAmbassador = (key: string) => {
 diff --git a/webpack.config.ts b/webpack.config.ts
-index c9164ca..8b02532 100644
+index 4609da6..3d83ebb 100644
 --- a/webpack.config.ts
 +++ b/webpack.config.ts
-@@ -219,35 +219,16 @@ const config = (env: Env): webpack.Configuration => {
+@@ -221,35 +221,16 @@ const config = (env: Env): webpack.Configuration => {
          // Load images
          {
            test: /\.(png|jpe?g|gif|svg)$/i,
