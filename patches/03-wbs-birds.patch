@@ -24,7 +24,7 @@ index a238eb4..fdf1b70 100644
 +REACT_APP_API_BASE_URL=https://worldbirdsanctuary.github.io/extension
  REACT_APP_TIMEZONE=America/Chicago
 diff --git a/src/components/AmbassadorCard.tsx b/src/components/AmbassadorCard.tsx
-index 58fdcf1..1eb5f91 100644
+index cc19405..2f8a834 100644
 --- a/src/components/AmbassadorCard.tsx
 +++ b/src/components/AmbassadorCard.tsx
 @@ -3,9 +3,10 @@ import { type Ref, useCallback, useEffect, useRef } from "react";
@@ -127,7 +127,7 @@ index 58fdcf1..1eb5f91 100644
            </div>
  
            <div>
-@@ -268,94 +246,66 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
+@@ -270,94 +248,66 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
                    className="text-nowrap text-wbs-blue-200 transition-colors hover:text-highlight focus:text-highlight"
                  >
                    <span className="underline">
@@ -258,16 +258,19 @@ index 58fdcf1..1eb5f91 100644
          </div>
        </div>
 diff --git a/src/hooks/useAmbassadors.tsx b/src/hooks/useAmbassadors.tsx
-index 70276b6..c56e20a 100644
+index fd4f6d6..909c137 100644
 --- a/src/hooks/useAmbassadors.tsx
 +++ b/src/hooks/useAmbassadors.tsx
-@@ -3,63 +3,21 @@ import {
-   use,
-   useCallback,
-   useEffect,
+@@ -1,66 +1,18 @@
+-import {
+-  createContext,
+-  use,
+-  useCallback,
+-  useEffect,
 -  useMemo,
-   useState,
- } from "react";
+-  useState,
+-} from "react";
++import { createContext, use, useCallback, useEffect, useState } from "react";
  import { z } from "zod";
  
 -import { getClassification } from "@alveusgg/data/build/ambassadors/classification";
@@ -285,14 +288,15 @@ index 70276b6..c56e20a 100644
 -} from "@alveusgg/data/build/ambassadors/species";
 -import enclosures from "@alveusgg/data/build/enclosures";
 -import { getIUCNStatus } from "@alveusgg/data/build/iucn";
-+import { typeSafeObjectFromEntries } from "../utils/helpers";
- 
+-
 -import { getToday } from "../utils/dateManager";
- import {
+ import { getApiBaseUrl } from "../utils/env";
+-import {
 -  typeSafeObjectEntries,
 -  typeSafeObjectFromEntries,
 -} from "../utils/helpers";
--
++import { typeSafeObjectFromEntries } from "../utils/helpers";
+
 -import winstonImage from "../assets/winston.png";
 -
 -// These schema should match the type exposed by the API
@@ -319,6 +323,7 @@ index 70276b6..c56e20a 100644
 -});
 -
 -type Ambassador = z.infer<typeof apiAmbassadorSchema>;
++import {
 +  type Bird as Ambassador,
 +  birdSchema as apiAmbassadorSchema,
 +  birds as fallbackAmbassadors,
@@ -331,19 +336,15 @@ index 70276b6..c56e20a 100644
      .record(
        z.string(),
        // Use nullable here as the fallback for when we fail to parse an ambassador
-@@ -86,55 +44,21 @@ const apiSchema = z.object({
+@@ -87,53 +39,19 @@ const apiSchema = z.object({
      }),
  });
  
--const apiBaseUrl = process.env.REACT_APP_API_BASE_URL?.replace(/\/+$/, "");
--if (!apiBaseUrl)
--  throw new Error("REACT_APP_API_BASE_URL environment variable is not set");
+-const apiBaseUrl = getApiBaseUrl();
 -
  const fetchAmbassadors = async (): Promise<Record<string, Ambassador>> => {
 -  const response = await fetch(`${apiBaseUrl}/api/stream/ambassadors`);
-+  const apiBaseUrl = process.env.REACT_APP_API_BASE_URL?.replace(/\/+$/, "");
-+  if (!apiBaseUrl)
-+    throw new Error("REACT_APP_API_BASE_URL environment variable is not set");
++  const apiBaseUrl = getApiBaseUrl();
 +
 +  const response = await fetch(`${apiBaseUrl}/static/birds.json`);
    if (!response.ok)
@@ -393,7 +394,7 @@ index 70276b6..c56e20a 100644
  // Use a context to fetch the ambassadors from the API
  const Context = createContext<{
    ambassadors: Record<string, Ambassador> | null;
-@@ -187,75 +111,9 @@ export const AmbassadorsProvider = ({
+@@ -186,75 +104,9 @@ export const AmbassadorsProvider = ({
    return <Context value={{ ambassadors, refresh }}>{children}</Context>;
  };
  
@@ -471,10 +472,10 @@ index 70276b6..c56e20a 100644
  
  export const useAmbassador = (key: string) => {
 diff --git a/webpack.config.ts b/webpack.config.ts
-index 4609da6..3d83ebb 100644
+index 4609da6..6f12085 100644
 --- a/webpack.config.ts
 +++ b/webpack.config.ts
-@@ -221,35 +221,16 @@ const config = (env: Env): webpack.Configuration => {
+@@ -221,35 +221,20 @@ const config = (env: Env): webpack.Configuration => {
          // Load images
          {
            test: /\.(png|jpe?g|gif|svg)$/i,
@@ -482,7 +483,9 @@ index 4609da6..3d83ebb 100644
 -            /node_modules/,
 -            join(process.cwd(), "src", "assets", "winston.png"),
 -          ],
-+          exclude: new RegExp(join("src", "assets", "birds").replace(/\\/g, "\\\\")),
++          exclude: new RegExp(
++            join("src", "assets", "birds").replace(/\\/g, "\\\\"),
++          ),
            type: "asset",
          },
 -        // Load ambassador images in @alveusgg packages (and Winston)
@@ -502,7 +505,9 @@ index 4609da6..3d83ebb 100644
 -            ),
 -            join(process.cwd(), "src", "assets", "winston.png"),
 -          ],
-+          include: new RegExp(join("src", "assets", "birds").replace(/\\/g, "\\\\")),
++          include: new RegExp(
++            join("src", "assets", "birds").replace(/\\/g, "\\\\"),
++          ),
            type: "asset",
            generator: {
 -            filename: (pathData: webpack.PathData) => {
