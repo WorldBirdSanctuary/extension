@@ -138,7 +138,7 @@ index 8af6ddb..bc676aa 100644
  
  </details>
 diff --git a/package.json b/package.json
-index 6da1ca9..9ce0f17 100644
+index 5c0533c..517dd1f 100644
 --- a/package.json
 +++ b/package.json
 @@ -1,15 +1,15 @@
@@ -158,7 +158,7 @@ index 6da1ca9..9ce0f17 100644
 -    "url": "https://github.com/alveusgg/extension/issues"
 +    "url": "https://github.com/worldbirdsanctuary/extension/issues"
    },
-   "packageManager": "pnpm@12.21.0",
+   "packageManager": "pnpm@12.31.0",
    "devEngines": {
 diff --git a/public/index.html b/public/index.html
 index 4618004..8faf64b 100644
@@ -185,11 +185,11 @@ index a17cc1a..ca4d34e 100644
    "display": "standalone",
    "theme_color": "#000000",
 diff --git a/src/components/Welcome.tsx b/src/components/Welcome.tsx
-index c930ded..b88a3bf 100644
+index 16ef97e..b88a3bf 100644
 --- a/src/components/Welcome.tsx
 +++ b/src/components/Welcome.tsx
 @@ -1,15 +1,9 @@
--import { useMemo } from "react";
+-import { defaultChannelNames } from "../utils/env";
 -
 -import useChannel from "../hooks/useChannel";
 -
@@ -204,15 +204,12 @@ index c930ded..b88a3bf 100644
  
  import Card from "./Card";
  
-@@ -23,25 +17,19 @@ interface WelcomeProps {
+@@ -23,22 +17,19 @@ interface WelcomeProps {
  export default function Welcome(props: WelcomeProps) {
    const { className } = props;
  
 -  const channel = useChannel();
--  const nonDefault = useMemo(
--    () => !channel || channel.toLowerCase() !== "alveussanctuary",
--    [channel],
--  );
+-  const showLiveLink = !channel || !defaultChannelNames.includes(channel);
 -
    return (
 -    <Card className={className} title="Welcome to Alveus">
@@ -236,7 +233,7 @@ index c930ded..b88a3bf 100644
              rel="noreferrer"
              target="_blank"
              title="Website"
-@@ -51,7 +39,7 @@ export default function Welcome(props: WelcomeProps) {
+@@ -48,7 +39,7 @@ export default function Welcome(props: WelcomeProps) {
          </li>
          <li className={socialClass}>
            <a
@@ -245,7 +242,7 @@ index c930ded..b88a3bf 100644
              rel="noreferrer"
              target="_blank"
              title="Sanctuary Wishlist"
-@@ -61,7 +49,7 @@ export default function Welcome(props: WelcomeProps) {
+@@ -58,7 +49,7 @@ export default function Welcome(props: WelcomeProps) {
          </li>
          <li className={socialClass}>
            <a
@@ -254,7 +251,7 @@ index c930ded..b88a3bf 100644
              rel="noreferrer"
              target="_blank"
              title="Instagram"
-@@ -71,7 +59,7 @@ export default function Welcome(props: WelcomeProps) {
+@@ -68,7 +59,7 @@ export default function Welcome(props: WelcomeProps) {
          </li>
          <li className={socialClass}>
            <a
@@ -263,7 +260,7 @@ index c930ded..b88a3bf 100644
              rel="noreferrer"
              target="_blank"
              title="TikTok"
-@@ -81,17 +69,7 @@ export default function Welcome(props: WelcomeProps) {
+@@ -78,17 +69,7 @@ export default function Welcome(props: WelcomeProps) {
          </li>
          <li className={socialClass}>
            <a
@@ -282,11 +279,11 @@ index c930ded..b88a3bf 100644
              rel="noreferrer"
              target="_blank"
              title="Facebook"
-@@ -99,23 +77,11 @@ export default function Welcome(props: WelcomeProps) {
+@@ -96,23 +77,11 @@ export default function Welcome(props: WelcomeProps) {
              <IconFacebook size={32} />
            </a>
          </li>
--        {nonDefault && (
+-        {showLiveLink && (
 -          <li className={socialClass}>
 -            <a
 -              href="https://www.alveussanctuary.org/live"
@@ -308,7 +305,7 @@ index c930ded..b88a3bf 100644
          target="_blank"
        >
 diff --git a/src/pages/overlay/components/overlay/Ambassadors.tsx b/src/pages/overlay/components/overlay/Ambassadors.tsx
-index 3d60f81..aa12d7b 100644
+index cf65522..000702a 100644
 --- a/src/pages/overlay/components/overlay/Ambassadors.tsx
 +++ b/src/pages/overlay/components/overlay/Ambassadors.tsx
 @@ -30,28 +30,24 @@ const arrowPathClass =
@@ -344,10 +341,10 @@ index 3d60f81..aa12d7b 100644
  
    const upArrowRef = useRef<HTMLButtonElement>(null);
 diff --git a/src/pages/overlay/components/overlay/Overlay.tsx b/src/pages/overlay/components/overlay/Overlay.tsx
-index 09fe664..5040c3e 100644
+index 4ab3a48..913cb0a 100644
 --- a/src/pages/overlay/components/overlay/Overlay.tsx
 +++ b/src/pages/overlay/components/overlay/Overlay.tsx
-@@ -23,7 +23,6 @@ import useSleeping from "../../hooks/useSleeping";
+@@ -24,7 +24,6 @@ import useSleeping from "../../hooks/useSleeping";
  import Welcome from "../../../../components/Welcome";
  
  import IconAmbassadors from "../../../../components/icons/IconAmbassadors";
@@ -355,7 +352,7 @@ index 09fe664..5040c3e 100644
  import IconSettings from "../../../../components/icons/IconSettings";
  import IconWelcome from "../../../../components/icons/IconWelcome";
  
-@@ -47,7 +46,7 @@ const overlayOptions = [
+@@ -48,7 +47,7 @@ const overlayOptions = [
      key: "welcome",
      type: "primary",
      icon: IconWelcome,
@@ -364,7 +361,7 @@ index 09fe664..5040c3e 100644
      component: (props) => (
        <Welcome
          {...props}
-@@ -59,23 +58,8 @@ const overlayOptions = [
+@@ -60,23 +59,8 @@ const overlayOptions = [
      key: "ambassadors",
      type: "primary",
      icon: IconAmbassadors,
@@ -389,7 +386,7 @@ index 09fe664..5040c3e 100644
    },
    {
      key: "settings",
-@@ -170,13 +154,7 @@ export default function Overlay() {
+@@ -172,13 +156,7 @@ export default function Overlay() {
                setActiveAmbassador({ key: command, isCommand: true });
  
              // Show the card
@@ -431,12 +428,12 @@ index fd5e941..0f5fbb3 100644
          className="group -mr-2 ml-auto rounded-full p-2 sm:absolute sm:right-4 sm:ml-0"
          onClick={() => setShowWelcome(true)}
 diff --git a/src/template.html b/src/template.html
-index 63201f2..55e8f40 100644
+index e048718..f3e2fe2 100644
 --- a/src/template.html
 +++ b/src/template.html
-@@ -5,7 +5,7 @@
-     <meta name="viewport" content="width=device-width, initial-scale=1" />
+@@ -6,7 +6,7 @@
      <meta name="theme-color" content="#000000" />
+     <!-- webpackIgnore: true -->
      <link rel="manifest" href="./manifest.json" />
 -    <title>Alveus Ambassadors</title>
 +    <title>World Bird Sanctuary Birds</title>
