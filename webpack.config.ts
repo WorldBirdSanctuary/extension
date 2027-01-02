@@ -221,35 +221,20 @@ const config = (env: Env): webpack.Configuration => {
         // Load images
         {
           test: /\.(png|jpe?g|gif|svg)$/i,
-          exclude: [
-            /node_modules/,
-            join(process.cwd(), "src", "assets", "winston.png"),
-          ],
+          exclude: new RegExp(
+            join("src", "assets", "birds").replace(/\\/g, "\\\\"),
+          ),
           type: "asset",
         },
-        // Load ambassador images in @alveusgg packages (and Winston)
+        // Load ambassador images
         {
           test: /\.(png|jpe?g)$/,
-          include: [
-            new RegExp(
-              join(
-                "node_modules",
-                "@alveusgg",
-                "data",
-                "build",
-                "assets",
-                "ambassadors",
-              ).replace(/\\/g, "\\\\"),
-            ),
-            join(process.cwd(), "src", "assets", "winston.png"),
-          ],
+          include: new RegExp(
+            join("src", "assets", "birds").replace(/\\/g, "\\\\"),
+          ),
           type: "asset",
           generator: {
-            filename: (pathData: webpack.PathData) => {
-              if (!pathData.filename) return "";
-              const dir = basename(dirname(pathData.filename));
-              return `static/media/ambassadors/${dir}/[name].[contenthash][ext]`;
-            },
+            filename: "static/media/birds/[name].[contenthash][ext]",
           },
           use: [
             {

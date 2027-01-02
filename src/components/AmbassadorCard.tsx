@@ -1,18 +1,12 @@
 import type { CreateTypes } from "canvas-confetti";
-import {
-  type Ref,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { type Ref, useCallback, useEffect, useRef } from "react";
 import Confetti from "react-canvas-confetti";
 import { createPortal } from "react-dom";
 
+import { getIUCNStatus } from "@alveusgg/data/build/iucn";
+
 import { classes } from "../utils/classes";
 import { calculateAge, formatDate, isBirthday } from "../utils/dateManager";
-import { camelToKebab } from "../utils/helpers";
 
 import { useAmbassador } from "../hooks/useAmbassadors";
 
@@ -23,17 +17,12 @@ import IconBack from "./icons/IconBack";
 import IconExternal from "./icons/IconExternal";
 import IconInfo from "./icons/IconInfo";
 
-import Dogear from "./Dogear";
 import Ring from "./Ring";
 import TiltCard, { TiltCardGlare } from "./TiltCard";
 import Tooltip from "./Tooltip";
 
 const headingClass = "text-base text-wbs-blue-400";
 const rowClass = "flex flex-wrap gap-x-6 gap-y-1 [&>*]:mr-auto";
-
-const stringifyLifespan = (value: number | { min: number; max: number }) => {
-  return typeof value === "number" ? `${value}` : `${value.min}-${value.max}`;
-};
 
 export interface AmbassadorCardProps {
   ambassador: string;
@@ -58,21 +47,6 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
   } = props;
   const ambassador = useAmbassador(ambassadorKey);
 
-  const [flipped, setFlipped] = useState(false);
-  const showingFact = !!ambassador?.fact && flipped;
-  const dogearRef = useRef<HTMLButtonElement>(null);
-  const focusOnFlipRef = useRef(false);
-  const flipCard = useCallback(() => {
-    focusOnFlipRef.current = true;
-    setFlipped((prev) => !prev);
-  }, []);
-  useLayoutEffect(() => {
-    if (focusOnFlipRef.current) {
-      focusOnFlipRef.current = false;
-      dogearRef.current?.focus({ preventScroll: true });
-    }
-  }, [showingFact]);
-
   const mod =
     window?.Twitch?.ext?.viewer?.role === "broadcaster" ||
     window?.Twitch?.ext?.viewer?.role === "moderator";
@@ -81,6 +55,9 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
     forceBirthdayEffects || (ambassador?.birth && isBirthday(ambassador.birth));
   const age = ambassador?.birth ? calculateAge(ambassador.birth) : "Unknown";
   const birth = ambassador?.birth ? formatDate(ambassador.birth) : "Unknown";
+  const arrival = ambassador?.arrival
+    ? formatDate(ambassador.arrival)
+    : "Unknown";
 
   const internalRef = useRef<HTMLDivElement>(null);
   const callbackRef = useCallback(
@@ -148,19 +125,12 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
   if (!ambassador) return null;
 
   const tiltDisabled = disableCardEffects || disableTilt;
-  const cornerClass = ambassador.fact ? "ambassador-card-corner" : undefined;
-  const glare = !tiltDisabled && <TiltCardGlare className={cornerClass} />;
-  const flipFaceClass = classes(
-    "backface-hidden",
-    !disableCardEffects &&
-      "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-in-out",
-  );
+  const glare = !tiltDisabled && <TiltCardGlare />;
   const cardBackdrop = (
     <div className="pointer-events-none absolute inset-0 -z-10 drop-shadow-xl">
       <div
         className={classes(
           "pointer-events-auto absolute inset-0 rounded-lg bg-wbs-blue-900",
-          cornerClass,
         )}
       >
         <Ring />
@@ -174,33 +144,6 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
       className="absolute top-0 left-1/2 z-10 h-auto w-16 -translate-x-1/2 -translate-y-[85%]"
     />
   );
-  const learnMore = (
-    <p className="italic">
-      Learn more about {ambassador.name} on the{" "}
-      <a
-        href={`https://www.alveussanctuary.org/ambassadors/${camelToKebab(ambassadorKey)}`}
-        rel="noreferrer"
-        target="_blank"
-        className="text-nowrap text-wbs-blue-200 transition-colors hover:text-highlight focus:text-highlight"
-      >
-        <span className="underline">Alveus Sanctuary website</span>{" "}
-        <IconExternal className="mb-0.5 inline-block" size={12} />
-      </a>
-    </p>
-  );
-  const footer = (back: boolean) => (
-    <div className="flex shrink-0 items-center">
-      <div className="min-w-0 flex-1 p-2">{learnMore}</div>
-      {ambassador.fact && (
-        <Dogear
-          cardRef={internalRef}
-          ref={showingFact === back ? dogearRef : undefined}
-          flipped={back}
-          onClick={flipCard}
-        />
-      )}
-    </div>
-  );
 
   return (
     <TiltCard
@@ -208,7 +151,6 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
       className={classes(
         "relative isolate flex max-h-full min-h-[min(28rem,100%)] w-80 max-w-full flex-col rounded-lg text-xs",
         !tiltDisabled && "mb-4",
-        ambassador.fact && "ambassador-card-with-dogear perspective-[900px]",
         className,
       )}
       data-transparent-clicks="true"
@@ -226,11 +168,8 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
         )}
 
       <div
-        inert={showingFact}
         className={classes(
           "relative isolate flex min-h-0 flex-auto flex-col rounded-lg",
-          ambassador.fact &&
-            classes(flipFaceClass, showingFact ? "rotate-y-180" : "rotate-y-0"),
         )}
       >
         {cardBackdrop}
@@ -279,52 +218,30 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
 
             <div>
               <h3 className={headingClass}>Species</h3>
-              <p>{ambassador.species.name}</p>
               <p>
-                <i>{ambassador.species.scientificName}</i>{" "}
-                <span className="text-wbs-blue-200">
-                  ({ambassador.species.class.title})
-                </span>
+                <i>
+                  {ambassador.species.name}{" "}
+                  <span className="text-wbs-blue-200">
+                    ({ambassador.species.scientificName})
+                  </span>
+                </i>
               </p>
-            </div>
-
-            <div className={rowClass}>
-              <div>
-                <h3 className={headingClass}>Sex</h3>
-                <p>{ambassador.sex || "Unknown"}</p>
-              </div>
-              <div>
-                <h3 className={headingClass}>Age</h3>
-                <p>
-                  {age[0] === "~" && (
-                    <span className="text-base leading-none" title="Approx.">
-                      ~
-                    </span>
-                  )}
-                  {age.slice(age[0] === "~" ? 1 : 0)}
-                </p>
-              </div>
-              <div>
-                <h3 className={headingClass}>Birthday</h3>
-                <p>
-                  {birth[0] === "~" && (
-                    <span className="text-base leading-none" title="Approx.">
-                      ~
-                    </span>
-                  )}
-                  {birth.slice(birth[0] === "~" ? 1 : 0)}
-                </p>
-              </div>
+              <p>{ambassador.species.description}</p>
             </div>
 
             <div>
-              <h3 className={headingClass}>Story</h3>
-              <p>{ambassador.story}</p>
+              <h3 className={headingClass}>Range</h3>
+              <p>{ambassador.species.range}</p>
             </div>
 
             <div>
-              <h3 className={headingClass}>Conservation Mission</h3>
-              <p>{ambassador.mission}</p>
+              <h3 className={headingClass}>Habitat</h3>
+              <p>{ambassador.species.habitat}</p>
+            </div>
+
+            <div>
+              <h3 className={headingClass}>Diet</h3>
+              <p>{ambassador.species.diet}</p>
             </div>
 
             <div>
@@ -354,116 +271,71 @@ export default function AmbassadorCard(props: AmbassadorCardProps) {
                     className="text-nowrap text-wbs-blue-200 transition-colors hover:text-highlight focus:text-highlight"
                   >
                     <span className="underline">
-                      {ambassador.species.iucn.title}
+                      {getIUCNStatus(ambassador.species.iucn.status)}
                     </span>{" "}
                     <IconExternal className="mb-0.5 inline-block" size={12} />
                   </a>
                 ) : (
-                  ambassador.species.iucn.title
-                )}
-              </p>
-            </div>
-
-            <div>
-              <h3 className={headingClass}>Native To</h3>
-              <p>{ambassador.species.native}</p>
-            </div>
-
-            <div>
-              <h3 className={headingClass}>Species Lifespan</h3>
-              <p>
-                Wild:{" "}
-                {typeof ambassador.species.lifespan.wild === "string" ? (
-                  ambassador.species.lifespan.wild
-                ) : (
-                  <>
-                    <span className="text-base leading-none" title="Approx.">
-                      ~
-                    </span>
-                    {stringifyLifespan(ambassador.species.lifespan.wild)} years
-                  </>
-                )}
-              </p>
-              <p>
-                Captivity:{" "}
-                {typeof ambassador.species.lifespan.captivity === "string" ? (
-                  ambassador.species.lifespan.captivity
-                ) : (
-                  <>
-                    <span className="text-base leading-none" title="Approx.">
-                      ~
-                    </span>
-                    {stringifyLifespan(ambassador.species.lifespan.captivity)}{" "}
-                    years
-                  </>
+                  getIUCNStatus(ambassador.species.iucn.status)
                 )}
               </p>
             </div>
 
             <div className={rowClass}>
               <div>
-                <h3 className={headingClass}>Enclosure</h3>
+                <h3 className={headingClass}>Sex</h3>
+                <p>{ambassador.sex || "Unknown"}</p>
+              </div>
+              <div>
+                <h3 className={headingClass}>Age</h3>
                 <p>
-                  <a
-                    href={`https://www.alveussanctuary.org/ambassadors#enclosures:${camelToKebab(ambassador.enclosure.key)}`}
-                    rel="noreferrer"
-                    target="_blank"
-                    className="text-nowrap text-wbs-blue-200 transition-colors hover:text-highlight focus:text-highlight"
-                  >
-                    <span className="underline">
-                      {ambassador.enclosure.title}
-                    </span>{" "}
-                    <IconExternal className="mb-0.5 inline-block" size={12} />
-                  </a>
+                  {age[0] === "~" && (
+                    <span className="text-base leading-none" title="Approx.">
+                      ~
+                    </span>
+                  )}
+                  {age.slice(age[0] === "~" ? 1 : 0)}
                 </p>
               </div>
               <div>
-                <h3 className={headingClass}>Arrived at Alveus</h3>
+                <h3 className={headingClass}>Hatched</h3>
                 <p>
-                  {ambassador.arrival
-                    ? formatDate(ambassador.arrival, false)
-                    : "Unknown"}
+                  {birth[0] === "~" && (
+                    <span className="text-base leading-none" title="Approx.">
+                      ~
+                    </span>
+                  )}
+                  {birth.slice(birth[0] === "~" ? 1 : 0)}
                 </p>
               </div>
             </div>
+
+            <div className={rowClass}>
+              <div>
+                <h3 className={headingClass}>Arrival</h3>
+                <p>
+                  {arrival[0] === "~" && (
+                    <span className="text-base leading-none" title="Approx.">
+                      ~
+                    </span>
+                  )}
+                  {arrival.slice(arrival[0] === "~" ? 1 : 0)}
+                </p>
+              </div>
+              <div>
+                <h3 className={headingClass}>Reason</h3>
+                <p>{ambassador.reason}</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className={headingClass}>Story</h3>
+              <p>{ambassador.story}</p>
+            </div>
           </div>
         </div>
-        {footer(false)}
         {glare}
       </div>
-
-      {ambassador.fact && (
-        <div
-          inert={!showingFact}
-          className={classes(
-            "absolute inset-0 isolate flex min-h-0 flex-col rounded-lg",
-            flipFaceClass,
-            showingFact ? "rotate-y-0" : "-rotate-y-180",
-          )}
-        >
-          {cardBackdrop}
-          {birthdayHat}
-          <div className="relative flex w-full shrink-0 items-center justify-center rounded-t-lg bg-wbs-blue px-8 py-1">
-            <button
-              className="absolute left-0 p-1 transition-colors hover:text-highlight active:text-highlight"
-              onClick={flipCard}
-              type="button"
-              aria-label="Flip back to ambassador details"
-            >
-              <IconBack size={20} alt="Back arrow" />
-            </button>
-            <h2 className="text-base text-balance text-white">
-              {ambassador.name}
-            </h2>
-          </div>
-          <div className="flex min-h-0 flex-auto scrollbar-thin scrollbar-thumb-wbs-blue scrollbar-track-wbs-blue-900 flex-col justify-center-safe overflow-y-auto p-2 text-center">
-            <h3 className={headingClass}>Did you know?</h3>
-            <p className="text-sm text-wbs-blue-200">{ambassador.fact}</p>
-          </div>
-          {footer(true)}
-          {glare}
-        </div>
-      )}
     </TiltCard>
   );
 }
