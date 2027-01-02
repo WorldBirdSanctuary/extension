@@ -10,7 +10,7 @@ index 5aedd79..84d606e 100644
 +REACT_APP_CHAT_COMMANDS_PRIVILEGED_USERS=mattipv4
 +REACT_APP_API_BASE_URL=
 diff --git a/.env.sample b/.env.sample
-index a238eb4..fdf1b70 100644
+index a238eb4..5533c88 100644
 --- a/.env.sample
 +++ b/.env.sample
 @@ -1,5 +1,5 @@
@@ -19,7 +19,7 @@ index a238eb4..fdf1b70 100644
 -REACT_APP_EXTRA_CHANNEL_NAMES=alveusgg
 -REACT_APP_API_BASE_URL=https://ext.alveussanctuary.org
 +REACT_APP_CHAT_COMMANDS_PRIVILEGED_USERS=mattipv4
-+REACT_APP_DEFAULT_CHANNEL_NAMES=worldbirdsanctuary
++REACT_APP_DEFAULT_CHANNEL_NAMES=theworldbirdsanctuary
 +REACT_APP_EXTRA_CHANNEL_NAMES=
 +REACT_APP_API_BASE_URL=https://worldbirdsanctuary.github.io/extension
  REACT_APP_TIMEZONE=America/Chicago
